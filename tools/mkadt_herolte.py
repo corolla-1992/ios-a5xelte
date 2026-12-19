@@ -13,7 +13,7 @@ from pathlib import Path
 import adt
 import mkadt
 
-DRAM_BASE = 0x90000000      # isolated XNU window, free in the herolte DTB
+DRAM_BASE = 0x50000000      # isolated XNU window, free in the herolte DTB
 DRAM_SIZE = 0x20000000      # 512 MiB, ends below TIMA at 0xb1000000
 # --bank2: the second DRAM bank (DTB memory@880000000), 2 GiB with no
 # reserved-memory node in it; needs the bank-aware shim/herolte loader.

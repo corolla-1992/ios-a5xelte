@@ -28,6 +28,7 @@ void hero_probe_main(uintptr_t fdt, uint64_t el, uint64_t sctlr, uint64_t image)
     __asm__ volatile("mrs %0, cntfrq_el0" : "=r" (freq));
 
     unsigned row = 0;
+    { volatile uint32_t *fb = (volatile uint32_t *)0xe2a00000UL; for (unsigned i = 0; i < 1440U * 600U; ++i) fb[i] = 0xffffffffU; }
     hero_fb_text(row++, "HEROLTE XNU PROBE 1");
     hero_fb_hex(row++, "EL", el >> 2);
     hero_fb_hex(row++, "SCTLR", sctlr);
@@ -49,6 +50,11 @@ void hero_probe_main(uintptr_t fdt, uint64_t el, uint64_t sctlr, uint64_t image)
     }
     /* MMFR0[23:20] TGran16: 0 means no 16 KiB pages (needs the 4 KiB XNU). */
     hero_fb_text(row++, ((mmfr0 >> 20) & 15U) ? "16K PAGES: YES" : "16K PAGES: NO");
+
+    for (uint64_t a = 0xe2a00000UL; a < 0xe2a00000UL + (1440UL * 2560UL * 4UL); a += 64)
+        __asm__ volatile("dc civac, %0" : : "r"(a) : "memory");
+    __asm__ volatile("dsb sy" : : : "memory");
+    hero_fb_enable();
 
     if (!freq)
         freq = 26000000U;   /* exynos8890.dtsi timer clock-frequency */

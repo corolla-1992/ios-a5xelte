@@ -105,7 +105,7 @@ def cmd_pack(args):
         image.extend(b"\0" * (-len(image) % 4096))
         image.extend(payload)
     version, entries = dtbh_entries(b["dt"])
-    if version is None or not any(e[0] == 8890 for e in entries):
+    if version is None or not any(e[0] in (8890, 7420) for e in entries):
         raise SystemExit("stock DT has no Exynos 8890 DTBH entry; refusing")
     stock_hdr = image_header(b["kernel"])
     if stock_hdr:

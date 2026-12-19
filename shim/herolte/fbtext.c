@@ -6,9 +6,9 @@
  */
 #include "fbtext.h"
 
-#define DECON_F 0x13960000UL
+#define DECON_F 0x13930000UL
 #define HW_SW_TRIG_CONTROL 0x70U
-#define HW_TRIG_EN ((1U << 12) | (1U << 4))
+#define HW_TRIG_EN ((1U << 12) | (1U << 4) | (1U << 0))
 #define SCALE 6U
 #define CELL_W (6U * SCALE)
 #define CELL_H (10U * SCALE)
@@ -45,8 +45,11 @@ uint32_t hero_fb_enable(void)
 {
     volatile uint32_t *trig = (volatile uint32_t *)(DECON_F + HW_SW_TRIG_CONTROL);
     uint32_t before = *trig;
-    /* uniLoader: without auto/HW trigger, CPU writes never reach the panel. */
-    *trig = HW_TRIG_EN;
+    /* Clear bit 5 (trigger mask) and enable HW trigger (0x1010). */
+    *trig = (before & ~(1U << 5)) | 0x1010U;
+    __asm__ volatile("dsb sy" : : : "memory");
+    volatile uint32_t *shadow = (volatile uint32_t *)(DECON_F + 0x60U);
+    *shadow = 0x1U;
     __asm__ volatile("dsb sy" : : : "memory");
     return before;
 }

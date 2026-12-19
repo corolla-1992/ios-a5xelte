@@ -31,7 +31,8 @@ entry:
     mov x1, x20
     mov x2, x21
     mov x3, x22
-    bl hero_probe_main      /* returns only to request recovery */
+    bl hero_probe_main
+    // b halt      /* returns only to request recovery */
     /* Exynos8890 PMU 0x105c0000: INFORM2, INFORM3 (recovery), SWRESET. */
     ldr x0, =0x105c0000
     ldr w14, =0x12345678
@@ -44,7 +45,7 @@ entry:
     dsb sy
 halt:
     wfe
-    b halt
+    // b halt
     .ltorg
 
 .section .data, "aw"

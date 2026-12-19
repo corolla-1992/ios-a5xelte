@@ -407,7 +407,7 @@ index dd22be9..a3b4772 100644
 +#define A5XELTE_FB_BLOCKS             8     /* 2 MiB VA=PA bootstrap blocks */
 +#define A5XELTE_FB_TEXT_SCALE         3
 +#define A5XELTE_FB_DOT_PITCH          577   /* 1440 pixels across 5.1 inches */
-+#define A5XELTE_MARKER_PA             0x8ffff100
++#define A5XELTE_MARKER_PA             0x4ffff100
 +#else
 +#define A5XELTE_FB_PA                 0x67000000
 +#define A5XELTE_FB_WIDTH              1080

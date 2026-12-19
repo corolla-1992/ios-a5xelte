@@ -13,14 +13,14 @@
 #include "../fdt.h"
 #include "fbtext.h"
 
-#define LOG_BASE 0x8ffff000UL
-#define RAM_BASE 0x90000000UL
-#define RAM_END  0xb0000000UL
+#define LOG_BASE 0x4ffff000UL
+#define RAM_BASE 0x50000000UL
+#define RAM_END  0x70000000UL
 /* Second DRAM bank (DTB memory@880000000, 2 GiB): no reserved-memory node
  * in it, so XNU may own all of it (mkadt_herolte.py --bank2). */
 #define BANK2_BASE 0x880000000UL
 #define BANK2_END  0x900000000UL
-#define DRAM_LOW 0x80000000UL
+#define DRAM_LOW 0x40000000UL
 #define PAGE_SIZE 4096UL
 #define BOOT_LINE_LENGTH 608
 #define FAIL_DELAY_S 30U
